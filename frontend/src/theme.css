@@ -1,0 +1,33 @@
+/* PADELBOOK PRO · tema "Arena" — futurista y deportivo */
+:root{--volt:#a3e635;--ion:#22d3ee;--ink:#05070d;--navy:#0a1224}
+html{color-scheme:dark}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--ink);color:#e2e8f0;min-height:100vh;
+  background-image:radial-gradient(900px 500px at 85% -10%,rgba(34,211,238,.16),transparent 60%),
+  radial-gradient(700px 500px at -10% 110%,rgba(163,230,53,.13),transparent 60%),
+  linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:auto,auto,44px 44px,44px 44px;background-attachment:fixed}
+h1,h2,h3,.font-display{font-family:'Chakra Petch','Inter',sans-serif;letter-spacing:.01em}
+h1,h2{text-transform:uppercase;font-style:italic}
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.1);
+  backdrop-filter:blur(14px);box-shadow:0 10px 40px -18px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.06)}
+.glass:hover{border-color:rgba(163,230,53,.28)}
+.btn-volt{background:linear-gradient(120deg,#d9f99d,#a3e635 45%,#22d3ee);color:var(--ink);font-weight:800;text-transform:uppercase;
+  letter-spacing:.05em;font-size:.82rem;padding:.65rem 1.5rem;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);
+  transition:filter .15s,transform .15s}
+.btn-volt:hover:not(:disabled){filter:brightness(1.12) saturate(1.2);transform:translateY(-1px)}
+.btn-volt:disabled{opacity:.45;cursor:not-allowed}
+.field{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:.65rem;padding:.55rem .8rem;color:#fff;outline:none;transition:border .15s,box-shadow .15s}
+.field:focus{border-color:var(--volt);box-shadow:0 0 0 3px rgba(163,230,53,.18)}
+.field::placeholder{color:#64748b}
+option{background:#0a1224;color:#fff}
+.neon-text{background:linear-gradient(90deg,#d9f99d,#a3e635 40%,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+.scan{position:relative;overflow:hidden}
+.scan::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(163,230,53,.12),transparent 60%);
+  height:60%;animation:scan 4.5s linear infinite;pointer-events:none}
+@keyframes scan{from{transform:translateY(-100%)}to{transform:translateY(260%)}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+main>*,section,article{animation:rise .35s ease both}
+.pulse-dot{width:8px;height:8px;border-radius:99px;background:var(--volt);box-shadow:0 0 0 0 rgba(163,230,53,.7);animation:ping 1.8s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px rgba(163,230,53,0)}100%{box-shadow:0 0 0 0 rgba(163,230,53,0)}}
+::-webkit-scrollbar{height:8px;width:8px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:9px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

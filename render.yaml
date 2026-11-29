@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: padelbook-pro-demo
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/about
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DEMO_MODE
+        value: "1"

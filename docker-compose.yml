@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:16
+    environment: {POSTGRES_USER: padel, POSTGRES_PASSWORD: padel, POSTGRES_DB: padelbook}
+    volumes: [pgdata:/var/lib/postgresql/data]
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://padel:padel@db/padelbook
+      SUPERADMIN_EMAIL: ${SUPERADMIN_EMAIL:-root@padelbook.pro}
+      SUPERADMIN_PASSWORD: ${SUPERADMIN_PASSWORD:?define SUPERADMIN_PASSWORD}
+      CORS_ORIGINS: http://localhost:5173
+      JWT_SECRET: ${JWT_SECRET:?define JWT_SECRET}
+      UPLOAD_DIR: /srv/uploads
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+    volumes: [uploads:/srv/uploads]
+    ports: ["8000:8000"]
+    depends_on: [db]
+volumes: {pgdata: {}, uploads: {}}
